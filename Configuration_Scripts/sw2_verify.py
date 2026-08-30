@@ -50,7 +50,7 @@ try:
         pass
 
     print("=" * 60)
-    print("SW1 VERIFICATION")
+    print("SW2 VERIFICATION")
     print("Assignment 13 - Television Production Network")
     print("=" * 60)
 

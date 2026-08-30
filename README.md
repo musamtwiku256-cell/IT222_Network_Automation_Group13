@@ -10,14 +10,14 @@ Group: 13
 
 ### Group Members
 
-  No.   Name                        Registration Number
-  ----- --------------------------- ---------------------
-  1     MUSA DAUDI MTWIKU           2024/1313
-  2     JUSTIN YOHANA MGONJA        2024/0429
-  3     ALPHONCE AGUSTINO ALPHONCE  2024/0728          
-  4     NEHEMIA LUITIKO GWAPONILE   2024/0963
+ | No. | Name                        | Registration Number |
+|:---:|:---------------------------|:-------------------:|
+| 1   | MUSA DAUDI MTWIKU           | 2024/1313           |
+| 2   | JUSTIN YOHANA MGONJA        | 2024/0429           |
+| 3   | ALPHONCE AGUSTINO ALPHONCE  | 2024/0728           |
+| 4   | NEHEMIA LUITIKO GWAPONILE   | 2024/0963           |
 
-------------------------------------------------------------------------
+
 
 ## 1. Project Overview
 

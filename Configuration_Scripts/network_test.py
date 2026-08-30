@@ -49,8 +49,8 @@ testing_commands = [
         # Administration A -> Administration B network
         "ping 10.28.2.254",
 
-        # Local inter-VLAN test
-        "ping 10.28.1.1",
+      # Local inter-VLAN test (source from Production to Admin)
+"ping 10.28.1.1 source 10.18.1.1",
 
         # Trace path toward Production B
         "traceroute 10.18.2.254",
@@ -68,8 +68,8 @@ testing_commands = [
         # Administration B -> Administration A network
         "ping 10.28.1.254",
 
-        # Local inter-VLAN test
-        "ping 10.18.2.1",
+       # Local inter-VLAN test (source from Admin to Production)
+       "ping 10.18.2.1 source 10.28.2.1",
 
         # Trace path toward Production A
         "traceroute 10.18.1.254",

@@ -321,7 +321,15 @@ network_test.py
 Testing focuses on connectivity and the operational requirements of the
 scenario.
 
-
+## 8.1 Scenario Requirements Analysis
+| Requirement | Configuration | Verification | Test |
+| :--- | :--- | :--- | :--- |
+| **Separate Production and Administration traffic** | Create VLAN 18 (Production) and VLAN 28 (Administration). Assign Gi0/2 to VLAN 18 and Gi0/3 to VLAN 28 on SW1 and SW2. | `show vlan brief` confirms VLANs exist and ports are assigned. `show interfaces status` confirms ports are up. | R1 and R2 ping their Production (`10.18.1.1`, `10.18.2.1`) and Administration (`10.28.1.1`, `10.28.2.1`) gateways. |
+| **Carry VLANs to the router** | Configure 802.1Q trunks on SW1/SW2 Gi0/1. Allow VLAN 18 and 28. | `show interfaces trunk` confirms Gi0/1 is trunking and VLANs 18,28 are allowed. | Traffic reaches router subinterfaces (validated by local gateway pings). |
+| **Router-on-a-stick inter-VLAN routing** | R1: subinterfaces `.18` (10.18.1.1/24) and `.28` (10.28.1.1/24) with dot1Q encapsulation. R2: `.18` (10.18.2.1/24) and `.28` (10.28.2.1/24). | `show ip interface brief` shows subinterfaces up/up. `show run` confirms encapsulation. | Extended pings: R1 `ping 10.28.1.1 source 10.18.1.1`. R2 `ping 10.18.2.1 source 10.28.2.1`. |
+| **Connect Site A and Site B** | Configure R1 Gi0/1 (10.13.13.1/30) and R2 Gi0/1 (10.13.13.2/30). No shutdown. | `show ip interface brief` shows Gi0/1 up/up on both routers. | R1 pings `10.13.13.2`. R2 pings `10.13.13.1`. |
+| **Inter-site end-to-end communication** | Static routes: R1 to `10.18.2.0/24` & `10.28.2.0/24` via `10.13.13.2`. R2 to `10.18.1.0/24` & `10.28.1.0/24` via `10.13.13.1`. | `show ip route` shows remote routes with correct next-hop. | R1 pings `10.18.2.254` (Prod B) and `10.28.2.254` (Admin B). R2 pings `10.18.1.254` (Prod A) and `10.28.1.254` (Admin A). |
+| **Automate with Python and Netmiko** | Implement configuration, verification, and testing using Python scripts with Netmiko. | `network_verify.py` executes `show` commands across all devices automatically. | `network_test.py` executes all end-to-end tests and outputs results to console. |
 
 ## 9. Integrated Network Verification
 

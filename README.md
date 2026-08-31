@@ -548,7 +548,37 @@ Run:
 network_test.py
 ```
 
+## 14. Assumptions
 
+Cisco IOS devices are used in GNS3.
+The network consists of R1, R2, SW1 and SW2, plus the required end devices. 
+
+GNS3 is assumed to be available and working before configuration, verification and testing begin.
+All required devices are started before Python scripts are executed.
+This includes R1, R2, SW1, SW2 and the end devices. 
+
+Python and Netmiko are used for network automation.
+Netmiko connects to the Cisco devices through their GNS3 TELNET console ports. 
+
+TELNET connection information is available from GNS3.
+The GNS3 VM/server IP and the individual TELNET console ports are assumed to be known and correctly entered into the Python scripts.
+
+The supplied IP addressing scheme is followed.
+The project uses:
+Production VLAN 18
+Administration VLAN 28
+Site A: 10.18.1.0/24 and 10.28.1.0/24
+Site B: 10.18.2.0/24 and 10.28.2.0/24
+R1–R2 link: 10.13.13.0/30 
+
+Production end devices belong to VLAN 18, while Administration end devices belong to VLAN 28. 
+
+Router-to-switch links are 802.1Q trunks, carrying VLAN 18 and VLAN 28 for router-on-a-stick routing. 
+
+Static routing is used between R1 and R2 to provide access to the remote Production and Administration networks. 
+
+The physical port assignments correspond to the supplied GNS3 topology.
+The exact port numbers should match what is actually connected in your GNS3 project.
 
 
 ## 15. Requirements

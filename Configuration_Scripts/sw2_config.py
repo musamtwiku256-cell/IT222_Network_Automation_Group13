@@ -55,6 +55,7 @@ commands = [
     # Trunk to R2
     
     "interface GigabitEthernet0/1",
+    "switchport trunk encapsulation dot1q",
     "switchport mode trunk",
     "switchport trunk allowed vlan 18,28",
     "no shutdown",

@@ -11,7 +11,7 @@ sw2 = {
     "username": "",
     "password": "",
     "secret": "",
-    "port": 5006,
+    "port": 5014,
 }
 
 
